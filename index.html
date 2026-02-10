@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SURPRISE FOR YOU ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Outfit:wght@300;600;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none;
+        }
+
+        body {
+            height: 100vh;
+            background: #000;
+            font-family: 'Outfit', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- PAGE 1: TALKING CAT --- */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #3d0a1a 0%, #000 100%);
+            z-index: 10001;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: 1.2s cubic-bezier(0.86, 0, 0.07, 1);
+            cursor: pointer;
+        }
+
+        .bubble {
+            background: #fff;
+            color: #ff4d6d;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
+            border: 3px solid #ff4d6d;
+            position: relative;
+            animation: bounce 2s infinite;
+        }
+
+        .bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 15px solid #fff;
+        }
+
+        .cat2-img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: 6px solid #fff;
+            object-fit: cover;
+            box-shadow: 0 0 60px rgba(255, 77, 109, 0.8);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* --- PAGE 2: MAIN CARD --- */
+        .card {
+            width: 400px;
+            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(30px);
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            display: none;
+            z-index: 10;
+            transform-style: preserve-3d;
+            box-shadow: 0 50px 100px rgba(0, 0, 0, 0.9);
+        }
+
+        .cat1-frame {
+            width: 190px;
+            height: 190px;
+            margin: 0 auto 25px;
+            border-radius: 40px;
+            border: 4px solid #fff;
+            overflow: hidden;
+        }
+
+        .cat1-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            color: #fff;
+        }
+
+        .purrfect-text {
+            color: #ffccd5;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .yes-btn {
+            width: 100%;
+            padding: 20px;
+            background: #fff;
+            border-radius: 25px;
+            color: #ff4d6d;
+            font-weight: 900;
+            border: none;
+            font-size: 1.3rem;
+            transition: 0.4s;
+            cursor: pointer;
+        }
+
+        .yes-btn:hover {
+            background: #ff4d6d;
+            color: #fff;
+            box-shadow: 0 0 40px #ff4d6d;
+        }
+
+        #noBtn {
+            background: rgba(255, 0, 0, 0.1);
+            color: #ff4444;
+            border: 2px solid #ff4444;
+            padding: 10px 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.1s linear;
+            position: relative;
+        }
+
+        /* --- PAGE 3: FINALE --- */
+        #final {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #000;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10002;
+        }
+
+        .cats-duo img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            object-fit: cover;
+            margin: 10px;
+            box-shadow: 0 0 20px #ff4d6d;
+        }
+
+        .particle {
+            position: fixed;
+            top: -50px;
+            font-size: 24px;
+            z-index: 10005;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        #cursor {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            background: #fff;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 20000;
+            mix-blend-mode: difference;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="cursor"></div>
+
+    <audio id="bgMusic" loop preload="auto">
+        <source src="Tera Hone Laga Hoon (1).mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="loader" onclick="nextPage()">
+        <div class="cat-opener-box">
+            <div class="bubble">TAP TO OPEN, MAMA! 🐾</div>
+            <img src="CAT2.jpeg" class="cat2-img">
+        </div>
+        <h2 style="color: white; margin-top: 30px; font-weight: 300; letter-spacing: 5px; font-size: 1rem;">SURPRISE FOR
+            YOU</h2>
+    </div>
+
+    <div class="card" id="mainCard">
+        <div class="cat1-frame"><img src="CAT .jpeg"></div>
+        <h1>Anvi</h1>
+        <p class="purrfect-text">You are the purr-fect woman! 🐾✨</p>
+        <button class="yes-btn" onclick="celebrate()">BE MINE FOREVER ❤️</button>
+        <button id="noBtn" onmouseover="flee()">Maybe Not... 😜</button>
+    </div>
+
+    <div id="final">
+        <div class="cats-duo">
+            <img src="CAT .jpeg">
+            <img src="CAT2.jpeg">
+        </div>
+        <h1 style="font-family: 'Dancing Script', cursive; font-size: 5rem; color: #fff;">Happy Propose Day!</h1>
+        <p style="color: #ff4d6d; letter-spacing: 5px; font-weight: 900; font-size: 1.2rem;">I LOVE YOU FOREVER, ANVI ❤️
+        </p>
+    </div>
+
+    <script>
+        const audio = document.getElementById('bgMusic');
+
+        function nextPage() {
+            document.getElementById('loader').style.transform = 'translateY(-100vh)';
+            setTimeout(() => {
+                document.getElementById('loader').style.display = 'none';
+                document.getElementById('mainCard').style.display = 'block';
+            }, 800);
+        }
+
+        function flee() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            btn.innerText = "Nope! 😂";
+        }
+
+        function celebrate() {
+            audio.play();
+            document.getElementById('final').style.display = 'flex';
+            setInterval(createParticle, 120);
+        }
+
+        function createParticle() {
+            const icons = ['❤️', '🐾', '🌹', '✨', '💍'];
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            p.innerText = icons[Math.floor(Math.random() * icons.length)];
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            p.style.fontSize = (Math.random() * 20 + 25) + 'px';
+            document.body.appendChild(p);
+            setTimeout(() => { p.remove(); }, 4000);
+        }
+
+        document.addEventListener('mousemove', (e) => {
+            document.getElementById('cursor').style.left = e.clientX + 'px';
+            document.getElementById('cursor').style.top = e.clientY + 'px';
+        });
+    </script>
+</body>
+
+</html>
